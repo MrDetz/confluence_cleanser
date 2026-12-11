@@ -1,0 +1,9 @@
+id: 200012
+title: API gateway returns 502 errors after certificate rotation
+parent: known-issues
+expected_type: troubleshooting
+expected_domain: DOMAIN_AND_PRODUCT_KNOWLEDGE
+creator: jdoe
+labels:
+- kb-troubleshoot
+- kong

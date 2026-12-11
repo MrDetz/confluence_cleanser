@@ -1,0 +1,7 @@
+id: 200011
+title: SSO login loop in the customer portal
+parent: known-issues
+expected_type: troubleshooting
+expected_domain: DOMAIN_AND_PRODUCT_KNOWLEDGE
+creator: aokafor
+labels: []

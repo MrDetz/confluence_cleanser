@@ -1,0 +1,35 @@
+{
+  "summary": "After the quarterly TLS certificate rotation some APIs return HTTP 502 Bad Gateway because the new intermediate CA was not added to the gateway trust bundle.",
+  "product_system": "API Gateway (Kong 3.6)",
+  "applies_to": "PROD and UAT",
+  "symptoms": [
+    "Some APIs return HTTP 502 Bad Gateway after the quarterly TLS certificate rotation.",
+    "Upstream services are healthy.",
+    "Status codes and their meaning: ⟦TABLE-1⟧"
+  ],
+  "error_messages": [
+    "⟦CODE-1⟧"
+  ],
+  "cause": "The new intermediate CA was not added to the gateway trust bundle.",
+  "resolution_steps": [
+    {
+      "action": "Add the new intermediate CA to `/etc/kong/trusted-ca.pem` on every gateway node.",
+      "details": "",
+      "expected_result": ""
+    },
+    {
+      "action": "Reload Kong.",
+      "details": "`kong reload`",
+      "expected_result": ""
+    },
+    {
+      "action": "Call the health endpoint for one affected API.",
+      "details": "",
+      "expected_result": "Confirm 200."
+    }
+  ],
+  "workaround": [],
+  "escalation": "The Network team owns the trust bundle. Contact them via the NET-OPS queue if you do not have access to the gateway nodes.",
+  "related": [],
+  "unplaced": []
+}

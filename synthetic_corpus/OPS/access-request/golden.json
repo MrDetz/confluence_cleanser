@@ -1,0 +1,35 @@
+{
+  "summary": "Get read access to the Snowflake data warehouse (ANALYTICS_PROD).",
+  "product_system": "Snowflake data warehouse (ANALYTICS_PROD)",
+  "applies_to": "",
+  "prerequisites": [],
+  "warnings": [],
+  "steps": [
+    {
+      "action": "Go to the IT Service Portal and search for \"Data warehouse access\".",
+      "details": "",
+      "expected_result": ""
+    },
+    {
+      "action": "Fill in the form. Choose role **ANALYST_RO** unless your manager approved write access.",
+      "details": "",
+      "expected_result": ""
+    },
+    {
+      "action": "Your manager approves the request.",
+      "details": "",
+      "expected_result": ""
+    },
+    {
+      "action": "Log in at the Snowflake web UI with SSO.",
+      "details": "Within 1 business day you get an email with your username.",
+      "expected_result": ""
+    }
+  ],
+  "verification": [],
+  "rollback": [],
+  "related": [
+    "[Data classification policy](https://wiki.corp.example.internal/display/DATA/Data+Classification)"
+  ],
+  "unplaced": []
+}

@@ -1,0 +1,23 @@
+# Baselines for value metrics. These are ASSUMPTIONS until replaced with your own measurements.
+# Ask one or two SMEs to time themselves doing each task manually on 5-10 pages, then update.
+currency: "CAD"
+loaded_hourly_rate: 85        # ASSUMPTION - replace with a finance-approved fully loaded rate
+
+# Minutes a person would spend doing each activity by hand
+minutes_manual:
+  triage_page: 2              # open a page, decide its type and whether AI should ingest it
+  apply_exclude_label: 1      # add the ai-ingest-exclude label
+  howto_restructure: 35       # rewrite a How-To page into the standard template
+  troubleshoot_restructure: 30
+  image_description: 4        # write a text description for one image/screenshot
+  owner_lookup: 5             # find a current owner for a page whose author has left
+  metadata_fill: 6            # fill in the Page Properties table consistently
+  archive_backup: 4           # copy the page + attachments to an archive by hand
+  gap_identification: 5       # notice and flag a missing section (rollback, escalation...)
+
+# Minutes reviewers spend on each AI proposal (subtracted from the savings)
+minutes_human_review:
+  approve_no_edits: 8
+  approve_with_edits: 20
+  reject: 6
+  needs_human_triage: 3       # a steward looks at a low-confidence classification

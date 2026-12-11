@@ -1,0 +1,47 @@
+{
+  "summary": "Restore the reporting database to a point in time from the nightly pgBackRest backups, for example after a bad data load.",
+  "product_system": "PostgreSQL reporting database (pgBackRest)",
+  "applies_to": "PostgreSQL 15.4",
+  "prerequisites": [
+    "Open a change ticket and get approval from the DBA on call.",
+    "The servers involved: ⟦TABLE-1⟧"
+  ],
+  "warnings": [
+    "Restores take the reporting DB offline for 30-60 minutes."
+  ],
+  "steps": [
+    {
+      "action": "SSH to the backup host and check the backup list.",
+      "details": "⟦CODE-1⟧",
+      "expected_result": ""
+    },
+    {
+      "action": "Stop postgres on the primary.",
+      "details": "`sudo systemctl stop postgresql-15`",
+      "expected_result": ""
+    },
+    {
+      "action": "Run the restore with the target time.",
+      "details": "⟦CODE-2⟧",
+      "expected_result": ""
+    },
+    {
+      "action": "Start postgres again.",
+      "details": "`sudo systemctl start postgresql-15`",
+      "expected_result": "The log says database system is ready to accept connections."
+    }
+  ],
+  "verification": [
+    "Run a count on the fact table and compare it against the number in the load report."
+  ],
+  "rollback": [
+    "If it looks wrong, restore again to an earlier time. The delta restore is fast."
+  ],
+  "related": [
+    "⟦JIRA-1⟧"
+  ],
+  "unplaced": [
+    "Owner: DBA team. Last tested on PostgreSQL 15.4.",
+    "Backups run nightly at 01:00 via pgBackRest on the backup host."
+  ]
+}

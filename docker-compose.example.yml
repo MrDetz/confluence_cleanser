@@ -1,0 +1,13 @@
+# Example: run the cleanser on the tools host (not the GPU host).
+# Usage:  docker compose -f docker-compose.example.yml run --rm cleanser <command>
+services:
+  cleanser:
+    image: confluence-cleanser:0.1.0
+    environment:
+      CLEANSER_HOME: /data
+      CLEANSER_OPERATOR: ${USER}
+      CONFLUENCE_PAT: ${CONFLUENCE_PAT}        # service account personal access token
+      LITELLM_API_KEY: ${LITELLM_API_KEY}      # virtual key for the cleanser in LiteLLM
+    volumes:
+      - /srv/cleanser-data:/data               # all state, runs, metrics, exports
+      - /etc/pki/ca-trust/source/anchors/corp-ca.pem:/certs/ca.pem:ro   # internal CA (set confluence.verify_tls: /certs/ca.pem)
