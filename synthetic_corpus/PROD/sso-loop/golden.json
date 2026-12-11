@@ -1,0 +1,29 @@
+{
+  "summary": "After entering their password on the customer portal, customers get sent back to the login page again and again because the auth cookie is set without the Secure flag.",
+  "product_system": "Customer portal (portal.example.com)",
+  "applies_to": "Since the 2026.10 release; mostly Chrome users",
+  "symptoms": [
+    "After entering their password on the customer portal, customers get sent back to the login page again and again. ⟦IMG-1⟧",
+    "Mostly Chrome users."
+  ],
+  "error_messages": [
+    "Refused to set cookie: SameSite=None requires Secure"
+  ],
+  "cause": "The auth cookie is being set without the Secure flag behind the new load balancer. Engineering fix in ⟦LINK-1⟧.",
+  "resolution_steps": [
+    {
+      "action": "Ask the customer to clear cookies for portal.example.com and try again.",
+      "details": "",
+      "expected_result": ""
+    },
+    {
+      "action": "If that does not help, ask them to try a private window.",
+      "details": "If that works, it's an extension blocking third party cookies.",
+      "expected_result": ""
+    }
+  ],
+  "workaround": [],
+  "escalation": "Escalate to Tier 2 Support (queue: PORTAL-T2) if a customer is still stuck after clearing cookies.",
+  "related": [],
+  "unplaced": []
+}

@@ -1,0 +1,8 @@
+id: 300010
+title: Team meeting minutes 2026-11-17
+parent: team-home
+expected_type: meeting_notes
+expected_domain: UNKNOWN
+creator: mchen
+labels:
+- meeting-notes

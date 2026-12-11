@@ -1,0 +1,70 @@
+# Confluence Cleanser settings
+# Secrets are NOT stored here. Set them as environment variables (see token_env / api_key_env).
+
+operator: "ai-lab-operator"        # recorded on every run; override per person with CLEANSER_OPERATOR
+
+confluence:
+  base_url: "https://wiki.example.internal"   # Confluence Data Center 10.2.x, no trailing slash
+  token_env: "CONFLUENCE_PAT"                 # personal access token of the cleanser service account
+  verify_tls: true                            # or a path to your internal CA bundle, e.g. /certs/ca.pem
+  timeout_s: 60
+  page_size: 50
+  jira_base_url: ""                           # optional, e.g. https://jira.example.internal
+
+llm:
+  base_url: "http://litellm.example.internal:4000/v1"   # LiteLLM proxy (OpenAI-compatible)
+  api_key_env: "LITELLM_API_KEY"
+  model: "gemma-4-31b"                 # model alias configured in LiteLLM (vLLM backend)
+  vision_model: null                   # null = same as model
+  temperature: 0.0
+  max_output_tokens: 4096
+  max_input_tokens: 24000              # larger pages go to humans instead of being truncated
+  timeout_s: 300
+  use_json_schema: true                # vLLM guided decoding through response_format
+  extra_body: {}                       # e.g. {chat_template_kwargs: {enable_thinking: false}} - verify in Phase 0
+  http_retries: 3
+  schema_retries: 1
+
+labels:
+  exclude: "ai-ingest-exclude"
+  generated: "ai-generated"
+  archive: "ai-archive"
+  review_pending: "ai-review-pending"
+  reviewed: "ai-reviewed"
+  image_described: "ai-image-described"
+  howto: "kb-howto"
+  troubleshoot: "kb-troubleshoot"
+
+owners:
+  fallback_owner: "AI Lab - Data Steward"
+  steward_usernames: []                # Confluence usernames @mentioned when the owner is unknown/inactive
+  active_users_file: null              # optional path to a list of active usernames (one per line)
+  use_admin_active_users_api: false
+  review_cycle: "12 months"
+
+archive:
+  root_title: "AI Archive"
+  title_prefix: "[ARCHIVE {date}]"
+  container_prefix: "[ARCHIVE]"
+  restrict_edit: true
+  restrict_edit_users: []
+  restrict_edit_groups: []             # e.g. ["ai-lab-data-stewards"]
+
+review:
+  proposed_prefix: "[PROPOSED]"
+
+classifier:
+  min_confidence: 0.70
+  heuristic_accept: 0.90
+
+fidelity:
+  coverage_fail: 0.70
+  coverage_warn: 0.85
+  novel_warn: 0.20
+  novel_fail: 0.40
+
+images:
+  enabled: true
+  max_bytes: 8000000
+  max_per_page: 25
+  context_chars: 600

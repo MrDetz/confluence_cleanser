@@ -1,0 +1,1 @@
+<p>The platform ingests data with Informatica and Fivetran into Snowflake. dbt builds the marts. Power BI reads from the marts.</p><p><ac:image ac:alt="architecture diagram"><ri:attachment ri:filename="platform-diagram.png"/></ac:image></p><p>All production changes follow the architecture review board standard.</p>

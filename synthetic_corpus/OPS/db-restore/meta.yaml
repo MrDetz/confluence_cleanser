@@ -1,0 +1,9 @@
+id: 100011
+title: Postgres nightly backup restore procedure
+parent: runbooks
+expected_type: howto
+expected_domain: OPERATIONAL_RUNBOOKS_AND_PLAYBOOKS
+creator: mchen
+labels:
+- postgres
+- dba

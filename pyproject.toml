@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "confluence-cleanser"
+version = "0.1.0"
+description = "On-prem Confluence Data Center cleansing tools (How-To, Troubleshooting, tacit-content tagging, image descriptions) driven by a local LLM through LiteLLM."
+requires-python = ">=3.11"
+# Kept deliberately small: the runtime host is air-gapped.
+dependencies = [
+  "requests>=2.31",
+  "lxml>=5.0",
+  "pydantic>=2.5",
+  "PyYAML>=6.0",
+  "markdown-it-py>=3.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+cleanser = "confluence_cleanser.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+confluence_cleanser = ["prompts/*.md", "resources/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

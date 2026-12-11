@@ -1,0 +1,1 @@
+<p>Monthly churn rate = customers lost during the month / customers at the start of the month. Excludes trial accounts.</p><p>Source table: ANALYTICS_PROD.CORE.CUSTOMER_MONTHLY. Owner: Finance Analytics.</p>

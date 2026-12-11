@@ -1,0 +1,9 @@
+id: 100010
+title: Setting up the corporate VPN on a new laptop
+parent: runbooks
+expected_type: howto
+expected_domain: OPERATIONAL_RUNBOOKS_AND_PLAYBOOKS
+creator: jdoe
+labels:
+- vpn
+- laptop

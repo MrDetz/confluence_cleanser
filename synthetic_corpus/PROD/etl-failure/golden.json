@@ -1,0 +1,38 @@
+{
+  "summary": "The nightly ETL workflow wf_load_sales_fact fails with ORA-01555 when the extract query overlaps the DBA index rebuild job. Wait for the rebuild to finish, then restart the workflow.",
+  "product_system": "Informatica workflow wf_load_sales_fact (nightly ETL)",
+  "applies_to": "",
+  "symptoms": [
+    "The nightly ETL fails around 03:00.",
+    "The sales dashboards show yesterday’s data."
+  ],
+  "error_messages": [
+    "⟦CODE-1⟧"
+  ],
+  "cause": "The long running extract query overlaps with the DBA index rebuild job on the source system, and undo retention gets exceeded.",
+  "resolution_steps": [
+    {
+      "action": "Wait until the index rebuild has finished.",
+      "details": "Check with the DBA team in #dba-oncall.",
+      "expected_result": ""
+    },
+    {
+      "action": "Restart the workflow from the Workflow Monitor: right click wf_load_sales_fact > **Restart**.",
+      "details": "It takes about 40 min.",
+      "expected_result": ""
+    },
+    {
+      "action": "Refresh the dashboards.",
+      "details": "",
+      "expected_result": ""
+    }
+  ],
+  "workaround": [],
+  "escalation": "If it fails a second time, raise a P3 with the Data Platform team.",
+  "related": [
+    "Long term fix tracked in ⟦JIRA-1⟧ (move the rebuild to Sunday)."
+  ],
+  "unplaced": [
+    "Seen a few times in Q3."
+  ]
+}

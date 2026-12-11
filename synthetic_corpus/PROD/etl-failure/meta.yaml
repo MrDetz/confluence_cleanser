@@ -1,0 +1,8 @@
+id: 200010
+title: Nightly ETL job fails with ORA-01555
+parent: known-issues
+expected_type: troubleshooting
+expected_domain: DOMAIN_AND_PRODUCT_KNOWLEDGE
+creator: jdoe
+labels:
+- etl

@@ -1,0 +1,7 @@
+id: 200020
+title: Churn rate definition
+parent: prod-home
+expected_type: business_metric
+expected_domain: BUSINESS_METRICS_AND_DEFINITION
+creator: aokafor
+labels: []

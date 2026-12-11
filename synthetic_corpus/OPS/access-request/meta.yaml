@@ -1,0 +1,10 @@
+id: 100012
+title: How to request access to the data warehouse
+parent: runbooks
+expected_type: howto
+expected_domain: OPERATIONAL_RUNBOOKS_AND_PLAYBOOKS
+creator: rgupta
+labels:
+- kb-howto
+- snowflake
+creator_active: false

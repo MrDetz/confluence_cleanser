@@ -1,0 +1,56 @@
+{
+  "summary": "Install and set up the GlobalConnect VPN client on a new laptop.",
+  "product_system": "GlobalConnect VPN",
+  "applies_to": "New laptops enrolled in Intune",
+  "prerequisites": [
+    "Your laptop is enrolled in Intune.",
+    "You are in the **VPN-Users** AD group. Ask the Service Desk if you are not. If stuck, ping ⟦LINK-1⟧."
+  ],
+  "warnings": [
+    "Do not install the old Cisco client at the same time. They conflict and break networking."
+  ],
+  "steps": [
+    {
+      "action": "Download the GlobalConnect client from the Software Center and install it.",
+      "details": "",
+      "expected_result": ""
+    },
+    {
+      "action": "Reboot the laptop.",
+      "details": "",
+      "expected_result": ""
+    },
+    {
+      "action": "Open GlobalConnect and go to **Settings**.",
+      "details": "",
+      "expected_result": ""
+    },
+    {
+      "action": "Put in the portal address `vpn.corp.example.internal` and click **Save**.",
+      "details": "⟦IMG-1⟧",
+      "expected_result": ""
+    },
+    {
+      "action": "Click **Connect** and sign in with your normal network password.",
+      "details": "",
+      "expected_result": ""
+    },
+    {
+      "action": "Approve the MFA push on your phone.",
+      "details": "If it asks for a certificate, pick the one that starts with CORP-.\n\n⟦IMG-2⟧",
+      "expected_result": "The icon turns green and you see **Connected**."
+    }
+  ],
+  "verification": [
+    "To check from a terminal, run: ⟦CODE-1⟧"
+  ],
+  "rollback": [
+    "Go to **Settings > Apps**, uninstall GlobalConnect and reboot."
+  ],
+  "related": [
+    "⟦LINK-2⟧"
+  ],
+  "unplaced": [
+    "I wrote this after setting up mine last month, hopefully it helps."
+  ]
+}
